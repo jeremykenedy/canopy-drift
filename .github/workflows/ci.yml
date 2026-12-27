@@ -1,0 +1,33 @@
+name: Native build and checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install Android build tools
+        shell: bash
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$sdkmanager" --licenses >/dev/null || test "${PIPESTATUS[1]}" -eq 0
+          "$sdkmanager" "platforms;android-36" "build-tools;36.0.0"
+      - name: Check source, settings, geometry and installer
+        run: |
+          bash test.sh
+          bash scripts/check-style.sh
+          python3 scripts/check-docs.py
+          python3 scripts/check-privacy.py
+      - name: Build native application
+        run: bash build.sh
+      - name: Check whitespace
+        run: git diff --check

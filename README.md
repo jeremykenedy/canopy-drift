@@ -6,7 +6,7 @@
     </picture>
 </p>
 
-<p align="center">An animated forest canopy with falling leaves for Fire TV, Android TV, and Google TV.</p>
+<p align="center">A moving 3D forest with seasonal leaves, wind and optional riverside scenery for Fire TV and Android TV.</p>
 
 <p align="center"><strong><a href="https://github.com/jeremykenedy/fire-tv-toolkit#desktop-app">Install with Fire TV Toolkit</a></strong><br>Download Toolkit for macOS, Windows or Linux, connect your TV and open <a href="https://github.com/jeremykenedy/fire-tv-toolkit/blob/main/docs/DESKTOP.md#install-all-screensavers">Screensavers</a>.</p>
 
@@ -41,17 +41,18 @@ Canopy Drift has no ads, analytics, tracking, telemetry, crash reporting, or run
 
 ## Features
 
-- Continuously animated leaves fall past a gently moving forest canopy.
-- Choose maple, oak, or birch trees, four seasonal palettes, and forest, riverside, or clearing scenes.
-- Set a few, a handful, many, a ton, or schools of leaves.
-- Adjust wind strength and direction, day, dusk, or night lighting, and scene rotation.
-- Randomize each supported setting independently or randomize all selections at each start.
-- Android TV, Google TV, and Fire TV DreamService integration with remote-friendly settings and preview.
-- Exported, documented settings provider for host-app discovery.
+| Feature | What it does | Guide |
+| --- | --- | --- |
+| Forest scene | Branched trees, textured bark and soil, roots, ferns and moving canopy foliage. | [Architecture](docs/ARCHITECTURE.md) |
+| Falling leaves | Select species, season, density, wind, direction and size. | [Configuration](docs/CONFIGURATION.md) |
+| Surroundings | Forest, riverside and clearing choices with day, dusk or night lighting. | [Configuration](docs/CONFIGURATION.md) |
+| Appearance and motion | Set haze, brightness, camera movement, water ripples and the requested frame rate. | [Configuration](docs/CONFIGURATION.md) |
+| Optional clock | Show local time over the moving scene. | [Configuration](docs/CONFIGURATION.md) |
+| TV integration | DreamService, native preview and a local settings provider. | [Installation](docs/INSTALLATION.md) |
 
 ## Requirements
 
-Android 6.0 (API 23) or later. The app is built for Android TV-class devices. Fire TV, Android TV, and Google TV activation depends on each vendor's system screensaver support. Tested device results are documented in [verification](docs/VERIFICATION.md).
+Android 6.0 (API 23) or later with OpenGL ES 2.0. The app is built for Android TV-class devices. Fire TV, Android TV, and Google TV activation depends on each vendor's system screensaver support. Tested device results are documented in [verification](docs/VERIFICATION.md).
 
 ## Installation
 
@@ -75,17 +76,17 @@ After the Canopy Drift catalog entry is available, install or update it with `fi
 
 ## Screenshots
 
-These captures show Canopy Drift running on an Android TV emulator after the scene settled.
+[See the scene and settings](docs/SCREENSHOTS.md), captured from the Android TV build.
 
-<p align="center"><img src="docs/screenshots/canopy-drift-preview.png" alt="Falling autumn leaves beneath a forest canopy" width="800"></p>
-
-<p align="center"><img src="docs/screenshots/canopy-drift-settings.png" alt="Canopy Drift settings activity navigable with a TV remote" width="800"></p>
+![Canopy Drift running in native Android TV Preview](art/screenshots/scene-1.2.0-api34.png)
 
 ## Building and testing
 
 Requires JDK 17+, Android SDK platform 36, build-tools 36.0.0, Python 3, and ADB for device installation. Run `bash build.sh` to build a signed local APK. Run `bash test.sh`, `bash scripts/check-style.sh`, `python3 scripts/check-docs.py`, and `python3 scripts/check-privacy.py` for checks. Details are in [building](docs/BUILDING.md) and [testing](docs/TESTING.md).
 
 ## Documentation
+
+[Current native screenshots](docs/SCREENSHOTS.md) | [1.2.0 release notes](docs/releases/v1.2.0.md)
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [Building](docs/BUILDING.md)

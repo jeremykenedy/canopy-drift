@@ -1,4 +1,8 @@
-# Verification
+# Version 1.2.0 verification
+
+The replacement renderer compiled and ran in native Preview on the Google TV API 34 emulator at 1920 by 1080. Two captures separated in time show motion. A second native preview showed summer foliage, larger leaves, increased density and the optional clock. The saved choices matched the prior values after restoring the test settings. The settings activity rendered. The [current gallery](SCREENSHOTS.md) shows those native captures. Host scene geometry, settings validation and installer tests passed. Sustained physical device performance, automatic DreamService activation and all option combinations remain unverified. The following notes document earlier versions.
+
+# Earlier verification
 
 ## Device matrix
 

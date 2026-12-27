@@ -1,14 +1,14 @@
 # Testing
 
-Run the host tests and local checks:
+Run the host checks and build the native APK.
 
-```bash
+```sh
 bash test.sh
-bash scripts/check-style.sh
+bash build.sh
 python3 scripts/check-docs.py
 python3 scripts/check-privacy.py
 ```
 
-The Java tests cover settings resolution and validation. The Python tests cover installer URL trust, checksum checks, device selection, install/update behavior, confirmations, and failure cleanup. Android framework rendering and DreamService lifecycle require emulator testing.
+The scene geometry test checks finite triangles, deterministic generation, independent leaf counts, scene changes and a 24 MB vertex data limit. Waterfall checks also cover the pool, spray, split formation and terraces. The settings tests check accepted choices and rejection of unsupported values. Installer tests cover download trust, checksums and failure handling.
 
-On an emulator, verify screensaver discovery, visible animation, remote focus in settings, preview, Back exit, provider reads and writes, and unchanged system screensaver state. Physical Fire TV, Android TV, and Google TV results remain untested until volunteers report their device model, OS/API, resolution, and results.
+Android TV checks must cover shader compilation, visible sustained movement, changing the new controls, preview, actual DreamService behavior, clock visibility, suspend/resume and Back. Capture the running final build. Record existing settings and compare them after installation. Geometry tests do not establish visual quality or physical TV frame rate.
